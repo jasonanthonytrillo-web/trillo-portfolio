@@ -180,6 +180,6 @@ For issues or questions, please open an issue on the repository or reach out via
 
 ---
 
-**Built with** ❤️ **by Your Name**
+**Built with** ❤️ **by Jason Anthony Trillo**
 
-Visit the live demo: [trillo-portfolio.com](https://trillo-portfolio.com)
+Visit the live demo: [jasonanthonytrillo.com](https://jasonanthonytrillo.com)

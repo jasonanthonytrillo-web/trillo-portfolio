@@ -25,20 +25,20 @@ export default function Contact() {
     {
       icon: '✉️',
       title: 'Email',
-      value: 'hello@example.com',
-      link: 'mailto:hello@example.com',
+      value: 'jasonanthonytrillo@example.com',
+      link: 'mailto:jasonanthonytrillo@example.com',
     },
     {
       icon: '💼',
       title: 'LinkedIn',
-      value: 'linkedin.com/in/yourprofile',
-      link: 'https://linkedin.com/in/yourprofile',
+      value: 'linkedin.com/in/jasonanthonytrillo',
+      link: 'https://linkedin.com/in/jasonanthonytrillo',
     },
     {
       icon: '💻',
       title: 'GitHub',
-      value: 'github.com/yourprofile',
-      link: 'https://github.com/yourprofile',
+      value: 'github.com/jasonanthonytrillo-web',
+      link: 'https://github.com/jasonanthonytrillo-web',
     },
   ]
 
