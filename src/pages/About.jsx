@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import profileImg from '../assets/aboutme.jpg'
 
 export default function About() {
   const containerVariants = {
@@ -45,17 +46,11 @@ export default function About() {
             className="relative"
             whileHover={{ scale: 1.05 }}
           >
-            <div className="w-full aspect-square bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-lg overflow-hidden border border-purple-500/30">
+            <div className="w-full aspect-square rounded-lg overflow-hidden border border-purple-500/30">
               <img
-                src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=600&fit=crop"
+                src={profileImg}
                 alt="About"
                 className="w-full h-full object-cover"
-              />
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-t from-purple-900/40 to-transparent"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
               />
             </div>
           </motion.div>

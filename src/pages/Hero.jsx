@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import profileImg from '../assets/profile.jpg'
 
 export default function Hero() {
   const containerVariants = {
@@ -40,9 +41,9 @@ export default function Hero() {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.8 }}
         >
-          <div className="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-full overflow-hidden border-4 border-purple-500/30 bg-gradient-to-br from-purple-600/20 to-pink-600/20">
+          <div className="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-full overflow-hidden border-4 border-purple-500/30">
             <img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop"
+              src={profileImg}
               alt="Profile"
               className="w-full h-full object-cover"
             />

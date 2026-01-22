@@ -3,11 +3,11 @@ import { motion } from 'framer-motion'
 export default function ProjectCard({ project, index }) {
   const images = [
     'https://images.unsplash.com/photo-1557821552-17105176677c?w=500&h=500&fit=crop',
-    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500&h=500&fit=crop',
-    'https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=500&fit=crop',
     'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=500&fit=crop',
-    'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&h=500&fit=crop',
-    'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&h=500&fit=crop',
+    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=500&fit=crop',
+    'https://images.unsplash.com/photo-1552664730-d307ca884978?w=500&h=500&fit=crop',
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500&h=500&fit=crop',
+    'https://images.unsplash.com/photo-1526374965328-7f5ae4e8b08f?w=500&h=500&fit=crop',
   ]
 
   return (
