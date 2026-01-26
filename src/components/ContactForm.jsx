@@ -27,12 +27,12 @@ export default function ContactForm() {
 
     try {
       // Initialize EmailJS (use public key only on client)
-      emailjs.init('YOUR_EMAILJS_PUBLIC_KEY')
+      emailjs.init('pFBNTQNHPL3UCY71V')
 
       // Send email
       const result = await emailjs.send(
-        'YOUR_SERVICE_ID',
-        'YOUR_TEMPLATE_ID',
+        'service_ovlxxfk',
+        '3jxb8h5',
         {
           to_email: 'jason.trillo@urios.edu.ph',
           from_name: formData.name,

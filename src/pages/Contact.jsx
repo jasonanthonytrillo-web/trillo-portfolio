@@ -25,8 +25,8 @@ export default function Contact() {
     {
       icon: '✉️',
       title: 'Email',
-      value: 'jasonanthonytrillo@example.com',
-      link: 'mailto:jasonanthonytrillo@example.com',
+      value: 'jason.trillo@urios.edu.ph',
+      link: 'mailto:jason.trillo@urios.edu.ph',
     },
     {
       icon: '💼',
