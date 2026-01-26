@@ -32,12 +32,13 @@ export default function ContactForm() {
       // Send email
       const result = await emailjs.send(
         'service_ovlxxfk',
-        '3jxb8h5',
+        'template_n1j9mjm',
         {
           to_email: 'jason.trillo@urios.edu.ph',
+          name: formData.name,
           from_name: formData.name,
-          from_email: formData.email,
           message: formData.message,
+          time: new Date().toLocaleString(),
         }
       )
 
@@ -47,7 +48,8 @@ export default function ContactForm() {
         setFormData({ name: '', email: '', message: '' })
       }
     } catch (err) {
-      setError('Failed to send message. Please try again.')
+      const errorMessage = err.text || err.message || 'Unknown error'
+      setError(`Failed to send message: ${errorMessage}`)
       console.error('Email error:', err)
     } finally {
       setIsLoading(false)
