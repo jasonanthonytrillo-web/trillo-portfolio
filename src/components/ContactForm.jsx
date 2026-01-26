@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
+import emailjs from 'emailjs-com'
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -8,6 +9,8 @@ export default function ContactForm() {
     message: '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -17,12 +20,38 @@ export default function ContactForm() {
     }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    // Here you would typically send the form data to a server
-    setSubmitted(true)
-    setTimeout(() => setSubmitted(false), 3000)
-    setFormData({ name: '', email: '', message: '' })
+    setError('')
+    setIsLoading(true)
+
+    try {
+      // Initialize EmailJS (use public key only on client)
+      emailjs.init('YOUR_EMAILJS_PUBLIC_KEY')
+
+      // Send email
+      const result = await emailjs.send(
+        'YOUR_SERVICE_ID',
+        'YOUR_TEMPLATE_ID',
+        {
+          to_email: 'jason.trillo@urios.edu.ph',
+          from_name: formData.name,
+          from_email: formData.email,
+          message: formData.message,
+        }
+      )
+
+      if (result.status === 200) {
+        setSubmitted(true)
+        setTimeout(() => setSubmitted(false), 3000)
+        setFormData({ name: '', email: '', message: '' })
+      }
+    } catch (err) {
+      setError('Failed to send message. Please try again.')
+      console.error('Email error:', err)
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   const inputVariants = {
@@ -94,14 +123,26 @@ export default function ContactForm() {
         type="submit"
         custom={3}
         variants={inputVariants}
-        className="w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-purple-500/50 transition-shadow relative overflow-hidden"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
+        disabled={isLoading}
+        className="w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-purple-500/50 transition-shadow relative overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed"
+        whileHover={{ scale: isLoading ? 1 : 1.02 }}
+        whileTap={{ scale: isLoading ? 1 : 0.98 }}
       >
         <span className="relative z-10">
-          {submitted ? 'Message Sent! ✓' : 'Send Message'}
+          {isLoading ? 'Sending...' : submitted ? 'Message Sent! ✓' : 'Send Message'}
         </span>
       </motion.button>
+
+      {error && (
+        <motion.div
+          className="text-center text-red-400 text-sm"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          {error}
+        </motion.div>
+      )}
 
       {submitted && (
         <motion.div
