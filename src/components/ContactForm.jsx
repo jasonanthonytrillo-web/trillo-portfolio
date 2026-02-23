@@ -31,7 +31,7 @@ export default function ContactForm() {
 
       // Send email
       const result = await emailjs.send(
-        'service_ovlxxfk',
+        'service_1zu5zwb',
         'template_n1j9mjm',
         {
           to_email: 'jason.trillo@urios.edu.ph',
